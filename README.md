@@ -1,9 +1,10 @@
 <div align="center">
 
-# 🚀 GiZano Portfolio
-### Fullstack Developer | IoT Enthusiast | Continuous Learner
+# GiZano Portfolio
 
-> A modern, performance-oriented portfolio showcasing my journey in Software Development, IoT, and Data Science.
+### Giovanni Zanotti — BSc Computer Science Student @ UniPi
+
+Personal portfolio website focused on Embedded Systems, Edge Computing, IoT, and software projects.
 
 <br>
 
@@ -15,107 +16,136 @@
 
 <br>
 
-[![Website Status](https://img.shields.io/website?label=GiZano%20Live&style=flat-square&url=https%3A%2F%2Fgiovanni-zanotti.is-a.dev)]([https://giovanni-zanotti.is-a.dev](https://giovanni-zanotti.is-a.dev))
+[![Website Status](https://img.shields.io/website?label=Live%20Site&style=flat-square&url=https%3A%2F%2Fgiovanni-zanotti.is-a.dev)](https://giovanni-zanotti.is-a.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 
-**🔗 Live Demo:** [giovanni-zanotti.is-a.dev](https://giovanni-zanotti.is-a.dev)
+**Live:** [giovanni-zanotti.is-a.dev](https://giovanni-zanotti.is-a.dev)
 
 </div>
 
 ---
 
-## 📖 Overview
+## Overview
 
-Built with **HTML5**, **CSS3**, and **Vanilla JavaScript**, this portfolio features a clean, minimalist design with smooth animations, high accessibility standards (A11y), and aggressive SEO optimization. It serves as a central hub for my projects, ranging from **IoT embedded systems** to **React web applications**.
+Static portfolio website for Giovanni Zanotti (GiZano), built with plain HTML, CSS, and vanilla JavaScript. No framework, no bundler, no build step required for local development — the site is deployed directly on GitHub Pages.
 
-### 🌟 Key Features
+The site includes the main portfolio, project case studies, a linktree page, privacy policy, custom 404, interactive demos, and EN/IT internationalization.
 
-* **⚡ High Performance:** Optimized for speed with Lazy Loading, Resource Hints (Preload/Preconnect), and critical CSS/JS strategies. Achieved **95+ Lighthouse scores** on Mobile & Desktop.
-* **📱 Fully Responsive:** Adaptive layout that works seamlessly on all devices (Mobile, Tablet, Desktop) using Bootstrap 5 and custom media queries.
-* **🔍 SEO Friendly:** Proper semantic HTML5, Meta Tags, Open Graph protocols, JSON-LD Structured Data, `sitemap.xml`, and `robots.txt` configuration.
-* **📊 Analytics:** Integrated with Google Analytics 4 for traffic monitoring.
-* **🎨 Modern UI/UX:** Clean interface with `Inter` typography, smooth scrolling, and typewriter effects.
+## Key Features
 
----
+- **Static & lightweight**: Semantic HTML5, custom CSS, ES6+ JavaScript, Bootstrap 5 (local), Font Awesome (local).
+- **Responsive UI**: Mobile-first layout with Bootstrap utilities and custom styles.
+- **Internationalization**: EN/IT toggle with per-page dictionaries in `Script/i18n/`.
+- **SEO & discoverability**: Canonical URLs, Open Graph/Twitter metadata, JSON-LD, `sitemap.xml`, `robots.txt`, `llms.txt`.
+- **Privacy & consent**: Google Analytics 4 loaded through consent handling (`Script/consent.js`) and documented in [`privacy.html`](./privacy.html).
+- **Shared components**: Centralized project/privacy footer via `Script/footer.js`; homepage keeps its own inline footer/contact layout.
+- **Interactive project content**: Dedicated project pages, demos (Burrows-Wheeler, QuakeGuard), and Reveal.js-based presentation subprojects.
+- **Automation/QA**: GitHub Actions for sitemap generation, Hashnode sync, badge refresh, QR generation, and audit/deploy checks.
 
-## 🛠 Tech Stack & Tools
+## Tech Stack
 
-| Category | Technologies |
-| :--- | :--- |
-| **Frontend Core** | HTML5 (Semantic), CSS3 (Variables, Flex/Grid), Vanilla JS (ES6+) |
-| **Frameworks** | [Bootstrap 5](https://getbootstrap.com/), React.js (for sub-projects) |
-| **Design** | [Font Awesome 6](https://fontawesome.com/), Google Fonts (Inter) |
-| **Hosting & DevOps** | GitHub Pages, `is-a.dev` DNS, Google Analytics 4 |
-| **Backend / IoT** | Python (AsyncIO), Java, C++ (Arduino), Raspberry Pi |
+| Area | Technologies |
+|------|--------------|
+| Frontend | HTML5, CSS3, Vanilla JavaScript (ES6+) |
+| UI | Bootstrap 5 (local), Font Awesome 6 (local), self-hosted fonts |
+| SEO/Metadata | Open Graph, Twitter Cards, JSON-LD, sitemap, robots, web manifest |
+| Analytics | Google Analytics 4 (consent-gated) |
+| Hosting/CI | GitHub Pages, GitHub Actions |
 
----
+## Featured Projects
 
-## 📝 Projects Showcase
+| Project | Description | Page |
+|---------|-------------|------|
+| **QuakeGuard** | Distributed IoT earthquake early-warning architecture (ESP32-C3, MQTT, FastAPI, Redis, PostGIS, React Native). | [`projects/quakeguard.html`](./projects/quakeguard.html) |
+| **ClimbStack** | Local-first, offline-first gamified productivity mobile app (React Native, SQLite). | [`projects/climbstack.html`](./projects/climbstack.html) |
+| **bE-More** | Corporate energy monitoring/optimization system with IoT and Edge AI. | [`projects/be-more.html`](./projects/be-more.html) |
+| **Curious Traveler** | Async Python/API orchestration project for travel data aggregation. | [`projects/curious-traveler.html`](./projects/curious-traveler.html) |
+| **Telegram Secretary Bot** | Python bot bridging Telegram and Google Calendar workflows. | [`projects/telegram-bot.html`](./projects/telegram-bot.html) |
+| **Burrows-Wheeler Transform** | Algorithm deep-dive with interactive BWT demo. | [`projects/burrows-wheeler.html`](./projects/burrows-wheeler.html) |
+| **Private Chat** | LAN/CLI chat project page. | [`projects/private-chat.html`](./projects/private-chat.html) |
+| **Bench of Kindness** | Real-life engineering/design project. | [`projects/bench.html`](./projects/bench.html) |
+| **Web Presentations** | Collection of web-based presentations and Reveal.js subprojects. | [`projects/web-presentations.html`](./projects/web-presentations.html) |
 
-Here are the main projects featured in the portfolio gallery:
-
-### 1. 💡 [be-More](./projects/be-more/)
-* **Stack:** React, Java, IoT
-* A comprehensive web application focused on personal development and energy efficiency tracking systems. Integrates with local sensors to monitor workspace environments.
-
-### 2. 🤖 [Telegram Secretary Bot](./projects/telegram-bot.html)
-* **Stack:** Python, Telegram API, Google Calendar API
-* A bot hosted on Raspberry Pi that acts as a bridge between Telegram and Google Calendar. It parses natural language to schedule appointments automatically.
-
-### 3. 🔢 [Burrows-Wheeler Calculator](./projects/burrows-wheeler.html)
-* **Stack:** Python, Algorithms
-* A technical deep-dive into data compression. Includes a custom implementation of the BWT algorithm and a web-based calculator demo to visualize the transformation.
-
-### 4. 🧭 [CuriousTrip](./projects/curious-traveler.html)
-* **Stack:** Python (AsyncIO), REST APIs
-* An API orchestration engine that aggregates data from 9 different sources (Weather, Maps, Events) to generate travel itineraries. Refactored for asynchronous performance.
-
-### 5. 🪑 [Bench of Kindness](./projects/bench.html)
-* **Stack:** Real Life Engineering, 3D Modeling
-* A physical realization project involving 3D modeling, material sourcing (recycled pallets), and construction of a smart bench for schools.
-
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
-Portfolio/
-├── assets/                # Optimized images (WebP), SVGs, PDFs and assets (kebab-case)
-├── projects/              # Project pages + React sub-apps
-│   ├── bench.html             # IoT/Real-life Project
-│   ├── burrows-wheeler.html   # Algorithm Project
-│   ├── curious-traveler.html  # API Orchestration
-│   ├── private-chat.html      # LAN CLI-based chat
-│   ├── quakeguard.html        # Seismic IoT Engineering Project
-│   ├── telegram-bot.html      # Backend/Automation Project
-│   ├── web-presentations.html # Frontend Showcase
-│   └── be-more/               # React Project Build (compiled, source not available)
-├── Script/               # Logic
-│   ├── nav.js            # Sticky navbar & mobile menu
-│   ├── projects-grid.js  # Dynamic grid rendering
-│   ├── i18n.js           # i18n engine (toggle EN/IT)
-│   ├── i18n/             # EN/IT dictionaries (one file per page)
-│   └── update-hashnode.py  # Hashnode → portfolio sync script
-├── Style/                # Styling
-│   ├── globals.css       # Variables & Reset
-│   ├── index.css         # Homepage specific styles
-│   ├── projects.css      # Shared styles for project pages
-│   ├── quakeguard.css    # QuakeGuard page styles
-│   └── font-awesome/     # Font Awesome 6 (vendored locally, no CDN)
-├── 404.html              # Custom 404 page
-├── privacy.html          # Privacy policy (GA4/cookies)
-├── CNAME                 # Custom domain configuration
-├── favicon.ico
-├── index.html            # Landing Page
-├── robots.txt            # SEO Crawler directives
-└── sitemap.xml           # SEO Site Map
+.
+├── index.html                  # Homepage / portfolio
+├── links.html                  # Linktree-style links page
+├── privacy.html                # Privacy policy
+├── 404.html                    # Custom 404 page
+├── llms.txt                    # LLM-friendly site summary
+├── site.webmanifest            # PWA/web manifest metadata
+├── sitemap.xml                 # Generated sitemap
+├── robots.txt
+├── CNAME
+├── assets/                     # Images, PDFs, badges, media (kebab-case)
+├── projects/                   # Project case-study pages + presentation subprojects
+│   ├── *.html                  # Main project pages
+│   ├── be-more/                # Compiled React sub-app
+│   ├── LevelUp/                # Redirect pages
+│   └── *-presentation/         # Reveal.js presentation subprojects
+├── Script/
+│   ├── consent.js              # Analytics consent handling
+│   ├── footer.js               # Centralized footer for project/privacy pages
+│   ├── nav.js                  # Navbar behavior
+│   ├── projects-grid.js        # Portfolio grid interactions
+│   ├── i18n.js                 # I18n engine
+│   ├── i18n/                   # Per-page EN/IT dictionaries
+│   ├── *-demo.js               # Interactive demos
+│   ├── generate-qr.py          # Linktree QR generator
+│   └── update-hashnode.py      # Hashnode article sync
+├── Style/
+│   ├── globals.css             # Shared variables/base styles
+│   ├── index.css               # Homepage styles
+│   ├── projects.css            # Shared project page styles
+│   ├── quakeguard.css          # QuakeGuard-specific styles
+│   ├── bootstrap.min.css
+│   └── font-awesome/           # Local Font Awesome assets
+├── scripts/                    # Audit/QA scripts used by CI
+└── .github/workflows/          # CI/CD and automation workflows
 ```
+
+## Development
+
+This is a static site. You can open `index.html` directly or serve the repository with any static file server for local testing.
+
+```bash
+# example
+python3 -m http.server 8000
+```
+
+### QA / Audit
+
+CI runs audit scripts before deploy:
+
+```bash
+./scripts/audit.sh
+```
+
+The deploy workflow also stamps a build SHA into `index.html` and runs a post-deploy live audit.
+
+## GitHub Actions
+
+| Workflow | Purpose |
+|----------|---------|
+| `audit.yml` | Pre-flight audit, GitHub Pages deploy, post-deploy live audit |
+| `generate-sitemap.yml` | Regenerates `sitemap.xml` |
+| `hashnode-rss.yml` | Syncs latest Hashnode article into homepage |
+| `badges.yml` | Refreshes static badges/assets |
+| `qr-linktree.yml` | Regenerates linktree QR and patches README block |
+
+## Notes
+
+- `index.html` has its own inline contact/footer social links; project/privacy pages use the centralized footer from `Script/footer.js`.
+- `projects/quakeguard.html` currently uses a custom footer layout.
+- When editing footer social links, update `Script/footer.js` and `index.html` (and check QuakeGuard if applicable).
+- `projects/be-more/` is a compiled sub-app; source is not maintained in this repository.
 
 <div align="center">
 
 ---
 
-<br><br>
 © 2026 Giovanni Zanotti. All Rights Reserved.
 
 <!-- QR-LINKTREE-START -->
