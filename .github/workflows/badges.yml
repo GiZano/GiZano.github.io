@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   badges_job:
@@ -25,12 +26,8 @@ jobs:
           curl -fsSL -o license.svg "https://img.shields.io/badge/License-AGPL--3.0-blue?style=plastic"
           curl -fsSL -o release.svg "https://img.shields.io/github/v/tag/GiZano/QuakeGuard?style=plastic&label=release&color=red"
 
-      - name: Commit and push if changed
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [[ `git status --porcelain assets/badges` ]]; then
-            git config --global user.name 'GitHub Actions'
-            git config --global user.email 'actions@github.com'
-            git add assets/badges
-            git commit -m "Automated badge refresh"
-            git push
-          fi
+          bash scripts/open-automation-pr.sh automation/badges "chore: refresh static project badges" "chore: refresh static project badges" assets/badges

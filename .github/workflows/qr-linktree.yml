@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   generate_qr:
@@ -31,12 +32,8 @@ jobs:
       - name: Generate QR code and patch README
         run: python3 Script/generate-qr.py
 
-      - name: Commit and push if changed
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [[ `git status --porcelain assets/home/linktree-qr.png README.md` ]]; then
-            git config --global user.name 'GitHub Actions'
-            git config --global user.email 'actions@github.com'
-            git add assets/home/linktree-qr.png README.md
-            git commit -m "chore: auto-generate linktree QR code"
-            git push
-          fi
+          bash scripts/open-automation-pr.sh automation/qr-linktree "chore: regenerate linktree QR code" "chore: regenerate linktree QR code" assets/home/linktree-qr.png README.md
