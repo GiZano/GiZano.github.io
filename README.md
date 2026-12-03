@@ -130,10 +130,12 @@ The deploy workflow also stamps a build SHA into `index.html` and runs a post-de
 | Workflow | Purpose |
 |----------|---------|
 | `audit.yml` | Pre-flight audit, GitHub Pages deploy, post-deploy live audit |
-| `generate-sitemap.yml` | Regenerates `sitemap.xml` |
-| `hashnode-rss.yml` | Syncs latest Hashnode article into homepage |
-| `badges.yml` | Refreshes static badges/assets |
-| `qr-linktree.yml` | Regenerates linktree QR and patches README block |
+| `generate-sitemap.yml` | Regenerates `sitemap.xml` and opens a PR |
+| `hashnode-rss.yml` | Syncs latest Hashnode article and opens a PR |
+| `badges.yml` | Refreshes static badges/assets and opens a PR |
+| `qr-linktree.yml` | Regenerates linktree QR and opens a PR |
+
+Automation workflows open pull requests because `main` requires a PR and a passing pre-flight audit. Approve any pending workflow runs, then merge once the check is green.
 
 ## Notes
 

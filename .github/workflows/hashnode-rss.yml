@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   hashnode_job:
@@ -20,12 +21,8 @@ jobs:
       - name: Fetch and patch index.html
         run: python3 Script/update-hashnode.py
 
-      - name: Commit and push if changed
+      - name: Open pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if [[ `git status --porcelain index.html` ]]; then
-            git config --global user.name 'GitHub Actions'
-            git config --global user.email 'actions@github.com'
-            git add index.html
-            git commit -m "Automated hashnode article update"
-            git push
-          fi
+          bash scripts/open-automation-pr.sh automation/hashnode "chore: sync latest Hashnode article" "chore: sync latest Hashnode article" index.html
