@@ -1,6 +1,7 @@
 const { spawn } = require('child_process');
 const http = require('http');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 async function findChrome() {
@@ -20,44 +21,55 @@ async function findChrome() {
 
 async function main() {
     const chromePath = await findChrome();
+    const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'chrome-overflow-'));
     const chrome = spawn(chromePath, [
         '--headless=new',
         '--no-sandbox',
         '--disable-gpu',
         '--disable-dev-shm-usage',
         '--disable-software-rasterizer',
+        '--no-first-run',
+        '--no-default-browser-check',
+        '--disable-background-networking',
+        `--user-data-dir=${userDataDir}`,
         '--remote-debugging-port=9222'
     ]);
 
     let stderr = '';
     chrome.stderr?.on('data', d => stderr += d.toString());
 
-    let versionRes = null;
-    for (let i = 0; i < 25; i++) {
-        try {
-            versionRes = await new Promise((resolve, reject) => {
-                const req = http.get('http://127.0.0.1:9222/json/version', res => {
-                    let data = '';
-                    res.on('data', chunk => data += chunk);
-                    res.on('end', () => {
-                        try { resolve(JSON.parse(data)); } catch (e) { reject(e); }
+    const cleanup = () => {
+        try { chrome.kill(); } catch (_) {}
+        try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch (_) {}
+    };
+
+    try {
+        let versionRes = null;
+        for (let i = 0; i < 60; i++) {
+            try {
+                versionRes = await new Promise((resolve, reject) => {
+                    const req = http.get('http://127.0.0.1:9222/json/version', res => {
+                        let data = '';
+                        res.on('data', chunk => data += chunk);
+                        res.on('end', () => {
+                            try { resolve(JSON.parse(data)); } catch (e) { reject(e); }
+                        });
                     });
+                    req.on('error', reject);
+                    req.setTimeout(1000, () => { req.destroy(); reject(new Error('timeout')); });
                 });
-                req.on('error', reject);
-                req.setTimeout(1000, () => { req.destroy(); reject(new Error('timeout')); });
-            });
-            if (versionRes && versionRes.webSocketDebuggerUrl) break;
-        } catch (e) {
-            await new Promise(r => setTimeout(r, 400));
+                if (versionRes && versionRes.webSocketDebuggerUrl) break;
+            } catch (e) {
+                await new Promise(r => setTimeout(r, 500));
+            }
         }
-    }
 
-    if (!versionRes || !versionRes.webSocketDebuggerUrl) {
-        console.error('Failed to connect to headless Chrome on port 9222. Stderr:', stderr);
-        throw new Error('Chrome DevTools port not ready');
-    }
+        if (!versionRes || !versionRes.webSocketDebuggerUrl) {
+            console.error('Failed to connect to headless Chrome on port 9222. Stderr:', stderr);
+            throw new Error('Chrome DevTools port not ready');
+        }
 
-    const ws = new WebSocket(versionRes.webSocketDebuggerUrl);
+        const ws = new WebSocket(versionRes.webSocketDebuggerUrl);
     let id = 1;
     const pending = new Map();
 
@@ -163,19 +175,23 @@ async function main() {
         }
     }
 
-    ws.close();
-    chrome.kill();
+        ws.close();
 
-    if (totalErrors === 0) {
-        console.log(`[PASS] All ${pages.length} sitemap pages tested at 320/360/390px: ZERO overflow!`);
-        process.exit(0);
-    } else {
-        console.error(`[FAIL] Found ${totalErrors} overflow issue(s) across sitemap pages.`);
-        process.exit(1);
+        if (totalErrors === 0) {
+            console.log(`[PASS] All ${pages.length} sitemap pages tested at 320/360/390px: ZERO overflow!`);
+            return 0;
+        } else {
+            console.error(`[FAIL] Found ${totalErrors} overflow issue(s) across sitemap pages.`);
+            return 1;
+        }
+    } finally {
+        cleanup();
     }
 }
 
-main().catch(err => {
-    console.error(err);
-    process.exit(1);
-});
+main()
+    .then(code => process.exit(code))
+    .catch(err => {
+        console.error(err);
+        process.exit(1);
+    });
